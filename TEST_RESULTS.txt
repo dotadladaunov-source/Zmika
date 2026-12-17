@@ -10,7 +10,11 @@ PASS: growth and score
 PASS: respawn free
 PASS: three consecutive food pickups
 PASS: self collision
-Passed: 12
+PASS: hard rules spawn obstacles
+PASS: spawn safety
+PASS: obstacle collision
+PASS: classic has no obstacles
+Passed: 16
   Snake.Core -> /workspace/scratch/5b3b0913b00d/project/Snake.Core/bin/Debug/net8.0/Snake.Core.dll
   Snake.Wpf -> /workspace/scratch/5b3b0913b00d/project/Snake.Wpf/bin/Debug/net8.0-windows/Snake.Wpf.dll
 
@@ -18,5 +22,5 @@ Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.63
+Time Elapsed 00:00:02.64
 WPF: compiled on Linux using WindowsDesktop reference pack. Actual GUI launch requires Windows.

@@ -22,14 +22,14 @@ public partial class MainWindow : Window
     }
     private void NewGame(object sender, RoutedEventArgs e)
     {
-        timer.Stop(); game.Reset(); game.Start(); timer.Start(); Keyboard.Focus(this);
+        timer.Stop(); game.Reset(ModeBox.SelectedIndex == 1 ? new HardRules() : new ClassicRules()); game.Start(); timer.Start(); Keyboard.Focus(this);
     }
     private void OnKey(object sender, KeyEventArgs e)
     {
         Direction? direction = e.Key switch {
             Key.Up => Direction.Up, Key.Down => Direction.Down,
             Key.Left => Direction.Left, Key.Right => Direction.Right, _ => null };
-        if (direction is not null) { game.Turn(direction.Value); e.Handled = true; }
+        if (direction is not null && game.State == GameState.Running && !ModeBox.IsDropDownOpen) { game.Turn(direction.Value); e.Handled = true; }
     }
     private void Render()
     {
@@ -37,11 +37,12 @@ public partial class MainWindow : Window
         for (int y = 0; y < game.Height; y++)
             for (int x = 0; x < game.Width; x++)
                 DrawTile(new Cell(x,y), (x+y)%2 == 0 ? Color.FromRgb(36,60,49) : Color.FromRgb(39,65,53));
+        foreach (var cell in game.Obstacles) Draw(cell, new SolidColorBrush(Color.FromRgb(127,143,143)));
         if (game.Food is Cell food) Draw(food, new SolidColorBrush(Color.FromRgb(255,172,99)), true);
         foreach (var cell in game.Snake.Cells) Draw(cell, cell == game.Snake.Head ? new SolidColorBrush(Color.FromRgb(157,242,178)) : new SolidColorBrush(Color.FromRgb(88,191,125)));
         ScoreText.Text = game.Score.ToString();
         StatusText.Text = game.State switch {
-            GameState.Ready => "Нажмите «Новая игра»", GameState.Running => "Управление стрелками",
+            GameState.Ready => "Нажмите «Новая игра»", GameState.Running => game.Difficulty == Difficulty.Classic ? "Классический: игра идёт" : "Сложный: игра идёт",
             GameState.Won => "Победа!", _ => "Игра окончена" };
         if (game.State is GameState.Lost or GameState.Won) timer.Stop();
     }

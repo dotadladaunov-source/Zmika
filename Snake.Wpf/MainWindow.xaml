@@ -1,6 +1,6 @@
 <Window x:Class="Snake.Wpf.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Змейка" Width="870" Height="625" MinWidth="780" MinHeight="570"
+        Title="Змейка" Width="870" Height="690" MinWidth="780" MinHeight="650"
         WindowStartupLocation="CenterScreen" Background="#101B19" Foreground="#E6F3EB"
         FontFamily="Segoe UI" PreviewKeyDown="OnKey">
     <Window.Resources>
@@ -42,12 +42,17 @@
                     <TextBlock Text="ТЕКУЩИЙ СЧЁТ" Foreground="#ABC2B7" FontSize="12" FontWeight="SemiBold"/>
                     <TextBlock x:Name="ScoreText" Text="0" FontSize="42" FontWeight="Bold" Foreground="#8DE5A7"/>
                     <Border Height="1" Background="#3A5146" Margin="0,14"/>
+                    <TextBlock Text="Режим следующей игры" FontSize="13" Foreground="#ABC2B7" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="ModeBox" SelectedIndex="0" FontSize="14" Padding="6" Margin="0,0,0,14">
+                        <ComboBoxItem Content="Классический"/>
+                        <ComboBoxItem Content="Сложный"/>
+                    </ComboBox>
                     <TextBlock Text="Статус" FontSize="13" Foreground="#ABC2B7"/>
                     <TextBlock x:Name="StatusText" Text="Готово к игре" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,5,0,18"/>
                     <Button Content="Новая игра" Click="NewGame" Margin="0,0,0,14"/>
                     <TextBlock Text="Управление" FontWeight="SemiBold" Margin="0,6,0,8"/>
                     <TextBlock Text="↑ ↓ ← → — движение" Foreground="#ABC2B7" TextWrapping="Wrap"/>
-                    <TextBlock Text="Зелёные клетки — змейка. Оранжевая — еда." Foreground="#ABC2B7" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <TextBlock Text="Зелёные клетки — змейка. Оранжевая — еда. Серые — препятствия." Foreground="#ABC2B7" TextWrapping="Wrap" Margin="0,12,0,0"/>
                 </StackPanel>
             </Border>
         </Grid>

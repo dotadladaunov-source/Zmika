@@ -31,6 +31,13 @@ self.Turn(Direction.Left); self.Tick();
 Check(self.Score == 3, "three consecutive food pickups");
 self.Turn(Direction.Down); self.Tick();
 Check(self.State == GameState.Lost, "self collision");
+var hard = new Game(24,20,new Random(5),new HardRules());
+Check(hard.Obstacles.Count > 0 && hard.Difficulty == Difficulty.Hard, "hard rules spawn obstacles");
+Check(!hard.Obstacles.Intersect(hard.Snake.Cells).Any() && !hard.Obstacles.Contains(hard.Food!.Value), "spawn safety");
+hard.Start(); hard.Tick(); hard.Tick();
+Check(hard.State == GameState.Lost, "obstacle collision");
+hard.Reset(new ClassicRules());
+Check(hard.Difficulty == Difficulty.Classic && hard.Obstacles.Count == 0, "classic has no obstacles");
 Console.WriteLine($"Passed: {passed}");
 sealed class FixedRandom(int index) : Random { public override int Next(int maxValue) => index % maxValue; }
 
