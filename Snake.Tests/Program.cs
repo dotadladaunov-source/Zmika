@@ -1,0 +1,37 @@
+using Snake.Core;
+
+int passed = 0;
+void Check(bool condition, string name)
+{
+    if (!condition) throw new Exception("FAIL: " + name);
+    Console.WriteLine("PASS: " + name); passed++;
+}
+var g = new Game(8, 6, new Random(7));
+Check(g.State == GameState.Ready && g.Score == 0 && g.Snake.Cells.Count == 3, "initial state");
+Check(g.Food.HasValue && !g.Snake.Cells.Contains(g.Food.Value), "food outside snake");
+int actions = 0; g.Changed += (_, _) => actions++;
+g.Start(); var head = g.Snake.Head;
+g.Turn(Direction.Left); g.Tick();
+Check(g.Snake.Head.X == head.X + 1, "reverse blocked");
+g.Turn(Direction.Up); g.Turn(Direction.Left); head = g.Snake.Head; g.Tick();
+Check(g.Snake.Head == head with { Y = head.Y - 1 }, "only one turn per tick");
+while (g.State == GameState.Running) g.Tick();
+Check(g.State == GameState.Lost, "wall collision");
+Check(actions >= 4, "change events");
+g.Reset(); Check(g.State == GameState.Ready && g.Score == 0 && g.Snake.Cells.Count == 3, "reset");
+// Deterministic placement by free-cell index.
+var foodRight = new Game(8,6,new FixedRandom(26));
+Check(foodRight.Food == new Cell(5,3), "deterministic food");
+foodRight.Start(); foodRight.Tick();
+Check(foodRight.Score == 1 && foodRight.Snake.Cells.Count == 4, "growth and score");
+Check(foodRight.Food.HasValue && !foodRight.Snake.Cells.Contains(foodRight.Food.Value), "respawn free");
+var self = new Game(8,6,new SequenceRandom(26,21,20,0));
+self.Start(); self.Tick(); self.Turn(Direction.Up); self.Tick();
+self.Turn(Direction.Left); self.Tick();
+Check(self.Score == 3, "three consecutive food pickups");
+self.Turn(Direction.Down); self.Tick();
+Check(self.State == GameState.Lost, "self collision");
+Console.WriteLine($"Passed: {passed}");
+sealed class FixedRandom(int index) : Random { public override int Next(int maxValue) => index % maxValue; }
+
+sealed class SequenceRandom(params int[] indices) : Random { private int n; public override int Next(int maxValue) => indices[Math.Min(n++, indices.Length - 1)] % maxValue; }
