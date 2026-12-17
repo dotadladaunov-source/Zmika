@@ -34,17 +34,26 @@ public partial class MainWindow : Window
     private void Render()
     {
         Board.Children.Clear();
-        if (game.Food is Cell food) Draw(food, Brushes.Coral);
-        foreach (var cell in game.Snake.Cells) Draw(cell, cell == game.Snake.Head ? Brushes.LimeGreen : Brushes.ForestGreen);
-        ScoreText.Text = $"Счёт: {game.Score}";
+        for (int y = 0; y < game.Height; y++)
+            for (int x = 0; x < game.Width; x++)
+                DrawTile(new Cell(x,y), (x+y)%2 == 0 ? Color.FromRgb(36,60,49) : Color.FromRgb(39,65,53));
+        if (game.Food is Cell food) Draw(food, new SolidColorBrush(Color.FromRgb(255,172,99)), true);
+        foreach (var cell in game.Snake.Cells) Draw(cell, cell == game.Snake.Head ? new SolidColorBrush(Color.FromRgb(157,242,178)) : new SolidColorBrush(Color.FromRgb(88,191,125)));
+        ScoreText.Text = game.Score.ToString();
         StatusText.Text = game.State switch {
             GameState.Ready => "Нажмите «Новая игра»", GameState.Running => "Управление стрелками",
             GameState.Won => "Победа!", _ => "Игра окончена" };
         if (game.State is GameState.Lost or GameState.Won) timer.Stop();
     }
-    private void Draw(Cell cell, Brush brush)
+    private void DrawTile(Cell cell, Color color)
     {
-        var shape = new Rectangle { Width = 19, Height = 19, Fill = brush };
-        Canvas.SetLeft(shape, cell.X * 20); Canvas.SetTop(shape, cell.Y * 20); Board.Children.Add(shape);
+        var tile = new Rectangle { Width = 20, Height = 20, Fill = new SolidColorBrush(color) };
+        Canvas.SetLeft(tile, cell.X * 20); Canvas.SetTop(tile, cell.Y * 20); Board.Children.Add(tile);
+    }
+    private void Draw(Cell cell, Brush brush, bool round = false)
+    {
+        Shape shape = round ? new Ellipse() : new Rectangle { RadiusX = 4, RadiusY = 4 };
+        shape.Width = shape.Height = 18; shape.Fill = brush;
+        Canvas.SetLeft(shape, cell.X * 20 + 1); Canvas.SetTop(shape, cell.Y * 20 + 1); Board.Children.Add(shape);
     }
 }
