@@ -11,11 +11,12 @@ namespace Snake.Wpf;
 public partial class MainWindow : Window
 {
     private readonly Game game = new();
+    private readonly Records records = new();
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(150) };
     public MainWindow()
     {
         InitializeComponent();
-        game.Changed += (_, _) => Render();
+        game.Changed += (_, _) => { records.Update(game.Difficulty, game.Score); Render(); };
         timer.Tick += (_, _) => game.Tick();
         Closed += (_, _) => timer.Stop();
         Render();
@@ -41,6 +42,7 @@ public partial class MainWindow : Window
         if (game.Food is Cell food) Draw(food, new SolidColorBrush(Color.FromRgb(255,172,99)), true);
         foreach (var cell in game.Snake.Cells) Draw(cell, cell == game.Snake.Head ? new SolidColorBrush(Color.FromRgb(157,242,178)) : new SolidColorBrush(Color.FromRgb(88,191,125)));
         ScoreText.Text = game.Score.ToString();
+        ClassicBest.Text = records.Classic.ToString(); HardBest.Text = records.Hard.ToString();
         StatusText.Text = game.State switch {
             GameState.Ready => "Нажмите «Новая игра»", GameState.Running => game.Difficulty == Difficulty.Classic ? "Классический: игра идёт" : "Сложный: игра идёт",
             GameState.Won => "Победа!", _ => "Игра окончена" };

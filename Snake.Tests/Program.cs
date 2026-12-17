@@ -38,6 +38,12 @@ hard.Start(); hard.Tick(); hard.Tick();
 Check(hard.State == GameState.Lost, "obstacle collision");
 hard.Reset(new ClassicRules());
 Check(hard.Difficulty == Difficulty.Classic && hard.Obstacles.Count == 0, "classic has no obstacles");
+var records = new Records();
+Check(records.Update(Difficulty.Classic, 6), "new classic best");
+Check(!records.Update(Difficulty.Classic, 4) && records.Classic == 6, "lower score ignored");
+Check(records.Update(Difficulty.Hard, 3) && records.Hard == 3 && records.Classic == 6, "independent records");
+Check(!records.Update(Difficulty.Hard, 3), "equal score ignored");
+Check(new Records(-2,-3).Best(Difficulty.Hard) == 0, "negative initial values clamped");
 Console.WriteLine($"Passed: {passed}");
 sealed class FixedRandom(int index) : Random { public override int Next(int maxValue) => index % maxValue; }
 
