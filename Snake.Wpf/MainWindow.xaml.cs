@@ -11,12 +11,21 @@ namespace Snake.Wpf;
 public partial class MainWindow : Window
 {
     private readonly Game game = new();
-    private readonly Records records = new();
+    private readonly Records records;
+    private readonly RecordStorage storage = new(System.IO.Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "SnakeCourse", "records.json"));
     private readonly DispatcherTimer timer = new() { Interval = TimeSpan.FromMilliseconds(150) };
     public MainWindow()
     {
         InitializeComponent();
-        game.Changed += (_, _) => { records.Update(game.Difficulty, game.Score); Render(); };
+        records = storage.Load(out string? warning);
+        SaveStatus.Text = warning ?? "";
+        game.Changed += (_, _) =>
+        {
+            if (records.Update(game.Difficulty, game.Score))
+                SaveStatus.Text = storage.Save(records) ? "" : "Рекорд в памяти. Не удалось сохранить файл.";
+            Render();
+        };
         timer.Tick += (_, _) => game.Tick();
         Closed += (_, _) => timer.Stop();
         Render();

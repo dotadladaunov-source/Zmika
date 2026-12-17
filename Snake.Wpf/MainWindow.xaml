@@ -63,6 +63,7 @@
                     <TextBlock Text="Управление" FontWeight="SemiBold" Margin="0,6,0,8"/>
                     <TextBlock Text="↑ ↓ ← → — движение" Foreground="#ABC2B7" TextWrapping="Wrap"/>
                     <TextBlock Text="Зелёные клетки — змейка. Оранжевая — еда. Серые — препятствия." Foreground="#ABC2B7" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    <TextBlock x:Name="SaveStatus" Foreground="#FFCF9E" TextWrapping="Wrap" Margin="0,8,0,0"/>
                 </StackPanel></ScrollViewer>
             </Border>
         </Grid>
